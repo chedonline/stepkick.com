@@ -4,6 +4,7 @@ Kids learning games at [stepkick.com](https://stepkick.com): quizzes, play modes
 
 - **Main app** (`src/`): TypeScript + Vite PWA. Subjects are `SubjectPack`s in `src/subjects/`; play modes in `src/ui/`.
 - **Riddles** (`public/riddles/`) and **Mots** (`public/french/`, French vocabulary): single-file voice apps with recorded voices.
+- **Vers** (planned, `public/vers/`): live French conversation buddy. Plan: [vers/PLAN.md](vers/PLAN.md).
 
 ```sh
 npm run dev      # local dev server
