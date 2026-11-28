@@ -1,0 +1,26 @@
+{
+  "$comment": "Vers agent settings. The system prompt is vers/prompt.md. Apply with: node scripts/vers-agent.mjs (creates the agent the first time, updates it after). agentId is filled in on creation.",
+  "agentId": "agent_5701m8j7jrr1fqh9arzcxjq877rj",
+  "name": "Vers",
+  "llm": "claude-haiku-5-5",
+  "temperature": 0.6,
+  "language": "fr",
+  "firstMessage": "Bonjour ! C'est moi, Vers. Tu peux me parler en anglais ou en français, et moi, je te réponds en français. Comment ça va aujourd'hui ?",
+  "voice": {
+    "id": "K7gx0ylJdff0yjM2uVQS",
+    "name": "Jeanne Mance",
+    "model": "eleven_flash_v2_5",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "speed": 0.9
+  },
+  "maxDurationSeconds": 600,
+  "dynamicVariableDefaults": {
+    "level": "2"
+  },
+  "privacy": {
+    "recordVoice": false,
+    "deleteAudio": true,
+    "retentionDays": 30
+  }
+}

@@ -1,0 +1,62 @@
+// Create or update the Vers conversational agent on ElevenLabs from vers/agent.json + vers/prompt.md.
+//   node scripts/vers-agent.mjs          -> dry run: print what would be sent
+//   node scripts/vers-agent.mjs --go     -> create the agent (first time) or update it (agentId set)
+// Key: C:\Users\chedo\.secrets\elevenlabs.key, or ELEVENLABS_API_KEY. Never printed.
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
+const cfgPath = path.join(root, "vers/agent.json");
+const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+const prompt = fs.readFileSync(path.join(root, "vers/prompt.md"), "utf8");
+
+const body = {
+  name: cfg.name,
+  conversation_config: {
+    agent: {
+      first_message: cfg.firstMessage,
+      language: cfg.language,
+      prompt: { prompt, llm: cfg.llm, temperature: cfg.temperature },
+      dynamic_variables: { dynamic_variable_placeholders: cfg.dynamicVariableDefaults },
+    },
+    tts: {
+      voice_id: cfg.voice.id,
+      model_id: cfg.voice.model,
+      stability: cfg.voice.stability,
+      similarity_boost: cfg.voice.similarityBoost,
+      speed: cfg.voice.speed,
+    },
+    conversation: { max_duration_seconds: cfg.maxDurationSeconds },
+  },
+  // A child's voice: don't keep recordings; keep text transcripts for a short review window only.
+  platform_settings: { privacy: { record_voice: cfg.privacy.recordVoice, delete_audio: cfg.privacy.deleteAudio, retention_days: cfg.privacy.retentionDays } },
+};
+
+if (!process.argv.includes("--go")) {
+  console.log(JSON.stringify({ ...body, conversation_config: { ...body.conversation_config, agent: { ...body.conversation_config.agent, prompt: { ...body.conversation_config.agent.prompt, prompt: `(${prompt.length} chars from vers/prompt.md)` } } } }, null, 2));
+  console.log(cfg.agentId ? `\nWould UPDATE agent ${cfg.agentId}` : "\nWould CREATE a new agent");
+  process.exit(0);
+}
+
+let key = process.env.ELEVENLABS_API_KEY || "";
+try { key = fs.readFileSync(path.join(os.homedir(), ".secrets/elevenlabs.key"), "utf8").split(/\r?\n/)[0].trim() || key; } catch {}
+if (!key) { console.error("No ElevenLabs key found"); process.exit(1); }
+
+const api = "https://api.elevenlabs.io/v1/convai/agents";
+const res = await fetch(cfg.agentId ? `${api}/${cfg.agentId}` : `${api}/create`, {
+  method: cfg.agentId ? "PATCH" : "POST",
+  headers: { "xi-api-key": key, "content-type": "application/json" },
+  body: JSON.stringify(body),
+});
+const out = await res.json().catch(() => ({}));
+if (!res.ok) { console.error(res.status, JSON.stringify(out, null, 2)); process.exit(1); }
+
+if (!cfg.agentId) {
+  cfg.agentId = out.agent_id;
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + "\n");
+  console.log(`Created agent ${cfg.agentId} (saved to vers/agent.json)`);
+} else {
+  console.log(`Updated agent ${cfg.agentId}`);
+}
+console.log(`Test it: https://elevenlabs.io/app/talk-to?agent_id=${cfg.agentId}`);
