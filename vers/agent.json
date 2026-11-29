@@ -23,5 +23,21 @@
     "recordVoice": false,
     "deleteAudio": true,
     "retentionDays": 30
-  }
+  },
+  "limits": {
+    "concurrent": 2,
+    "perDay": 30
+  },
+  "ignoreWhileSpeaking": [
+    "ouais",
+    "oui",
+    "euh",
+    "hum",
+    "ok",
+    "okay",
+    "mm",
+    "yeah",
+    "uh",
+    "um"
+  ]
 }

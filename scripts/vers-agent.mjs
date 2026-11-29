@@ -30,9 +30,13 @@ const body = {
       speed: cfg.voice.speed,
     },
     conversation: { max_duration_seconds: cfg.maxDurationSeconds },
+    // Backchannels ("ouais", "euh") shouldn't cut Vers off mid-sentence (first family test, 2026-11-29).
+    turn: { interruption_ignore_terms: cfg.ignoreWhileSpeaking },
   },
   // A child's voice: don't keep recordings; keep text transcripts for a short review window only.
-  platform_settings: { privacy: { record_voice: cfg.privacy.recordVoice, delete_audio: cfg.privacy.deleteAudio, retention_days: cfg.privacy.retentionDays } },
+  platform_settings: {
+    call_limits: { agent_concurrency_limit: cfg.limits.concurrent, daily_limit: cfg.limits.perDay },
+    privacy: { record_voice: cfg.privacy.recordVoice, delete_audio: cfg.privacy.deleteAudio, retention_days: cfg.privacy.retentionDays } },
 };
 
 if (!process.argv.includes("--go")) {
