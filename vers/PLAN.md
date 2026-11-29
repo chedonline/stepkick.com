@@ -58,6 +58,24 @@ A **spoken French conversation buddy for Elvi** (8, Grade 3, French school). She
 - A **cost cap** on the ElevenLabs account.
 - **Privacy:** her voice goes to ElevenLabs and the text goes to the LLM. Check ElevenLabs' data-retention / zero-retention settings for the agent before she uses it.
 
+## Status (2026-11-29)
+
+Built on the `vers` branch (not live yet):
+- **Agent** `agent_5701m8j7jrr1fqh9arzcxjq877rj`: Jeanne Mance + Claude Haiku 5.5, tutor rules in `vers/prompt.md`, Listes 5–9 in `vers/listes.json`, four voice games, `save_progress` client tool, `skip_turn` + `end_call`, kid privacy (no voice recording, 30-day transcripts), caps (2 at once, 30/day). Apply changes: `node scripts/vers-agent.mjs --go`.
+- **Page** `public/vers/index.html`: talk button, game chips, chat bubbles, daily minutes cap, stars → Français sticker page, parent panel (Liste picker, level, minutes, this week's Liste words + Vers' notes). Bundled client `elevenlabs-client-1.36.1.js` (no CDN). WebRTC first, WebSocket fallback.
+- **StepKick**: Vers card on home, `vers` in the star inbox + Français page, service worker ignores `/vers`.
+- **Dictée photo check** → `skills/dictee/results.json` → missed words first in the games.
+- Not verified yet: a real call **through the page** (the cloud sandbox can't reach the audio servers). The agent itself was tested on the ElevenLabs talk-to page.
+
+## Go-live checklist (on the rig)
+
+1. `git fetch origin vers` → `git switch vers` → `npm install` → `npm run build` → `npm run preview` → open `http://localhost:4173/vers/` (the dev server doesn't serve `/vers/`; use preview or `/vers/index.html`).
+2. Have a real call on the PC, then on the iPhone (same Wi-Fi, `http://<rig-ip>:4173/vers/` won't get the mic without HTTPS; test the iPhone after deploy instead).
+3. `npm run smoke` (uses the rig's puppeteer).
+4. Merge `vers` → `main` and push (deploys). Check `https://stepkick.com/vers/` renders + a call works on the iPhone.
+5. Lock the agent to the site: set `allowedHosts` in `vers/agent.json` to `["stepkick.com", "www.stepkick.com", "localhost"]`, run `node scripts/vers-agent.mjs --go`.
+6. Delete the full-access "Vers" API key in ElevenLabs (it was pasted in a chat). The rig's own key file keeps the scripts working.
+
 ## Milestones
 
 - **M0, spike on the rig (no code):** create the ElevenLabs agent (Jeanne Mance + Claude + the tutor prompt) and test it in the ElevenLabs dashboard with Elvi for 5 minutes. Decide A vs B. Note latency, cost per minute and how she reacts.
