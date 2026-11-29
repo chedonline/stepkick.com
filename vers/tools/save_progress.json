@@ -1,0 +1,28 @@
+{
+  "type": "client",
+  "name": "save_progress",
+  "description": "Silently save the child's progress for her parents. Call it whenever you move her level up or down, and once just before saying goodbye. Never mention it out loud.",
+  "expects_response": false,
+  "response_timeout_secs": 1,
+  "parameters": {
+    "type": "object",
+    "required": [
+      "level",
+      "note"
+    ],
+    "properties": {
+      "level": {
+        "type": "integer",
+        "description": "Her level now, 1 to 5."
+      },
+      "note": {
+        "type": "string",
+        "description": "One short sentence in English for her parents: what she did well or found hard (e.g. 'Understood most questions; mixed up penchée/perchée in the detective game')."
+      },
+      "game": {
+        "type": "string",
+        "description": "The game just played, if any: dictee, detective, devine, epelle, or chat."
+      }
+    }
+  }
+}

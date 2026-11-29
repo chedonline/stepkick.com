@@ -40,5 +40,12 @@
     "uh",
     "um"
   ],
-  "silenceBeforeNudgeSeconds": 15
+  "silenceBeforeNudgeSeconds": 15,
+  "tools": {
+    "save_progress": "tool_2101m8jcr5m0efkr4dm8daa5n0z0"
+  },
+  "builtInTools": [
+    "skip_turn",
+    "end_call"
+  ]
 }

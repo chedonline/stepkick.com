@@ -49,7 +49,27 @@ let key = process.env.ELEVENLABS_API_KEY || "";
 try { key = fs.readFileSync(path.join(os.homedir(), ".secrets/elevenlabs.key"), "utf8").split(/\r?\n/)[0].trim() || key; } catch {}
 if (!key) { console.error("No ElevenLabs key found"); process.exit(1); }
 
-const api = "https://api.elevenlabs.io/v1/convai/agents";
+const base = "https://api.elevenlabs.io/v1/convai";
+const call = async (method, url, data) => {
+  const r = await fetch(base + url, { method, headers: { "xi-api-key": key, "content-type": "application/json" }, body: data && JSON.stringify(data) });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error(method, url, r.status, JSON.stringify(out, null, 2)); process.exit(1); }
+  return out;
+};
+
+// Client tools (vers/tools/<name>.json): create the first time, update after; ids live in agent.json "tools".
+cfg.tools = cfg.tools || {};
+for (const f of fs.readdirSync(path.join(root, "vers/tools")).filter((f) => f.endsWith(".json"))) {
+  const name = f.replace(/\.json$/, "");
+  const tool_config = JSON.parse(fs.readFileSync(path.join(root, "vers/tools", f), "utf8"));
+  if (cfg.tools[name]) await call("PATCH", `/tools/${cfg.tools[name]}`, { tool_config });
+  else cfg.tools[name] = (await call("POST", "/tools", { tool_config })).id;
+}
+body.conversation_config.agent.prompt.tool_ids = Object.values(cfg.tools);
+// Built-in tools: skip_turn lets Vers stay quiet while she writes the dictée; end_call lets it hang up after goodbye.
+body.conversation_config.agent.prompt.built_in_tools = Object.fromEntries((cfg.builtInTools || []).map((t) => [t, { name: t, description: "", params: { system_tool_type: t } }]));
+
+const api = base + "/agents";
 const res = await fetch(cfg.agentId ? `${api}/${cfg.agentId}` : `${api}/create`, {
   method: cfg.agentId ? "PATCH" : "POST",
   headers: { "xi-api-key": key, "content-type": "application/json" },
@@ -58,11 +78,8 @@ const res = await fetch(cfg.agentId ? `${api}/${cfg.agentId}` : `${api}/create`,
 const out = await res.json().catch(() => ({}));
 if (!res.ok) { console.error(res.status, JSON.stringify(out, null, 2)); process.exit(1); }
 
-if (!cfg.agentId) {
-  cfg.agentId = out.agent_id;
-  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + "\n");
-  console.log(`Created agent ${cfg.agentId} (saved to vers/agent.json)`);
-} else {
-  console.log(`Updated agent ${cfg.agentId}`);
-}
+const created = !cfg.agentId;
+if (created) cfg.agentId = out.agent_id;
+fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + "\n");
+console.log(`${created ? "Created" : "Updated"} agent ${cfg.agentId}`);
 console.log(`Test it: https://elevenlabs.io/app/talk-to?agent_id=${cfg.agentId}`);
