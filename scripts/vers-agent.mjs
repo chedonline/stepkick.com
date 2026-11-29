@@ -1,4 +1,4 @@
-// Create or update the Vers conversational agent on ElevenLabs from vers/agent.json + vers/prompt.md.
+// Create or update the Vers conversational agent on ElevenLabs from vers/agent.json + vers/prompt.md + vers/listes.json.
 //   node scripts/vers-agent.mjs          -> dry run: print what would be sent
 //   node scripts/vers-agent.mjs --go     -> create the agent (first time) or update it (agentId set)
 // Key: C:\Users\chedo\.secrets\elevenlabs.key, or ELEVENLABS_API_KEY. Never printed.
@@ -9,7 +9,9 @@ import os from "node:os";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
 const cfgPath = path.join(root, "vers/agent.json");
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
-const prompt = fs.readFileSync(path.join(root, "vers/prompt.md"), "utf8");
+const listes = JSON.parse(fs.readFileSync(path.join(root, "vers/listes.json"), "utf8"));
+const prompt = fs.readFileSync(path.join(root, "vers/prompt.md"), "utf8").trimEnd() + "\n\n# Her Listes (reference)\n\n" +
+  listes.map((l) => `## Liste ${l.n} : ${l.title}\nWords: ${l.words.join(", ")}\nStory: ${l.story}`).join("\n\n") + "\n";
 
 const body = {
   name: cfg.name,

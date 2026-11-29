@@ -1,5 +1,5 @@
 {
-  "$comment": "Vers agent settings. The system prompt is vers/prompt.md. Apply with: node scripts/vers-agent.mjs (creates the agent the first time, updates it after). agentId is filled in on creation.",
+  "$comment": "Vers agent settings. The system prompt is vers/prompt.md + the dictée Listes in vers/listes.json (refresh with: node scripts/vers-listes.mjs). Apply with: node scripts/vers-agent.mjs --go (creates the agent the first time, updates it after). dynamicVariableDefaults.liste = the current week's Liste.",
   "agentId": "agent_5701m8j7jrr1fqh9arzcxjq877rj",
   "name": "Vers",
   "llm": "claude-haiku-5-5",
@@ -16,7 +16,8 @@
   },
   "maxDurationSeconds": 600,
   "dynamicVariableDefaults": {
-    "level": "2"
+    "level": "2",
+    "liste": "9"
   },
   "privacy": {
     "recordVoice": false,
