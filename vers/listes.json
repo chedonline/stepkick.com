@@ -96,7 +96,10 @@
       "pantalon",
       "bande"
     ],
-    "story": "Les enfants aiment entrer dans l’appartement de leur grand-maman en courant. Ils la trouvent souvent penchée sur un livre. Ils lui font toujours la même demande. Ils aiment apprendre à lire. Alors, elle fait attention de reprendre son histoire en tournant les pages lentement. Merci grand-maman de nous avoir emmenés avec toi sur les sentiers de la lecture !"
+    "story": "Les enfants aiment entrer dans l’appartement de leur grand-maman en courant. Ils la trouvent souvent penchée sur un livre. Ils lui font toujours la même demande. Ils aiment apprendre à lire. Alors, elle fait attention de reprendre son histoire en tournant les pages lentement. Merci grand-maman de nous avoir emmenés avec toi sur les sentiers de la lecture !",
+    "revisit": {
+      "penchée": "perchée"
+    }
   },
   {
     "n": 9,

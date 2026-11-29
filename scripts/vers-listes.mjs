@@ -21,5 +21,15 @@ const listes = fs.readdirSync(dir).filter((f) => /^liste-\d+.*\.json$/.test(f)).
   return { n: parseInt(String(d.liste).match(/\d+/)[0], 10), title: d.title, words: list, story: clean(d.text) };
 }).sort((a, b) => a.n - b.n);
 
+// Misses from graded sheets (skills/dictee/results.json, the photo check) -> words to revisit first in the games.
+try {
+  const { results } = JSON.parse(fs.readFileSync(path.join(dir, "../results.json"), "utf8"));
+  for (const r of results) {
+    const l = listes.find((x) => x.n === r.liste);
+    if (!l) continue;
+    l.revisit = { ...(l.revisit || {}), ...r.missed };
+  }
+} catch { /* no results yet */ }
+
 fs.writeFileSync(path.join(root, "vers/listes.json"), JSON.stringify(listes, null, 2) + "\n");
-console.log(listes.map((l) => `Liste ${l.n} "${l.title}": ${l.words.length} words`).join("\n"));
+console.log(listes.map((l) => `Liste ${l.n} "${l.title}": ${l.words.length} words` + (l.revisit ? `, revisit: ${Object.entries(l.revisit).map(([w, x]) => `${w} (wrote ${x})`).join(", ")}` : "")).join("\n"));

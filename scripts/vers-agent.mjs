@@ -11,7 +11,7 @@ const cfgPath = path.join(root, "vers/agent.json");
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
 const listes = JSON.parse(fs.readFileSync(path.join(root, "vers/listes.json"), "utf8"));
 const prompt = fs.readFileSync(path.join(root, "vers/prompt.md"), "utf8").trimEnd() + "\n\n# Her Listes (reference)\n\n" +
-  listes.map((l) => `## Liste ${l.n} : ${l.title}\nWords: ${l.words.join(", ")}\nStory: ${l.story}`).join("\n\n") + "\n";
+  listes.map((l) => `## Liste ${l.n} : ${l.title}\nWords: ${l.words.join(", ")}` + (l.revisit ? `\nRevisit first (she wrote): ${Object.entries(l.revisit).map(([w, x]) => `${w} (she wrote « ${x} »)`).join(", ")}` : "") + `\nStory: ${l.story}`).join("\n\n") + "\n";
 
 const body = {
   name: cfg.name,
@@ -31,7 +31,7 @@ const body = {
     },
     conversation: { max_duration_seconds: cfg.maxDurationSeconds },
     // Backchannels ("ouais", "euh") shouldn't cut Vers off mid-sentence (first family test, 2026-11-29).
-    turn: { interruption_ignore_terms: cfg.ignoreWhileSpeaking },
+    turn: { interruption_ignore_terms: cfg.ignoreWhileSpeaking, turn_timeout: cfg.silenceBeforeNudgeSeconds }, // she writes during the dictée
   },
   // A child's voice: don't keep recordings; keep text transcripts for a short review window only.
   platform_settings: {

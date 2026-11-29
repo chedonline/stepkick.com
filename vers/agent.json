@@ -39,5 +39,6 @@
     "yeah",
     "uh",
     "um"
-  ]
+  ],
+  "silenceBeforeNudgeSeconds": 15
 }
