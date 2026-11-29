@@ -1,11 +1,11 @@
 {
-  "$comment": "Vers agent settings. The system prompt is vers/prompt.md + the dictée Listes in vers/listes.json (refresh with: node scripts/vers-listes.mjs). Apply with: node scripts/vers-agent.mjs --go (creates the agent the first time, updates it after). dynamicVariableDefaults.liste = the current week's Liste.",
+  "$comment": "Vers agent settings. The system prompt is vers/prompt.md + the dictée Listes in vers/listes.json (refresh with: node scripts/vers-listes.mjs). Apply with: node scripts/vers-agent.mjs --go (creates the agent the first time, updates it after). dynamicVariableDefaults.liste = the current week's Liste. allowedHosts: at go-live set to [\"stepkick.com\", \"www.stepkick.com\", \"localhost\"] and re-run, so only the site can start chats (the ElevenLabs talk-to test page may stop working then).",
   "agentId": "agent_5701m8j7jrr1fqh9arzcxjq877rj",
   "name": "Vers",
   "llm": "claude-haiku-5-5",
   "temperature": 0.6,
   "language": "fr",
-  "firstMessage": "Bonjour ! C'est moi, Vers. Tu peux me parler en anglais ou en français, et moi, je te réponds en français. Comment ça va aujourd'hui ?",
+  "firstMessage": "{{greeting}}",
   "voice": {
     "id": "K7gx0ylJdff0yjM2uVQS",
     "name": "Jeanne Mance",
@@ -17,7 +17,9 @@
   "maxDurationSeconds": 600,
   "dynamicVariableDefaults": {
     "level": "2",
-    "liste": "9"
+    "liste": "9",
+    "greeting": "Bonjour ! C'est moi, Vers. Tu peux me parler en anglais ou en français, et moi, je te réponds en français. Comment ça va aujourd'hui ?",
+    "game": "chat"
   },
   "privacy": {
     "recordVoice": false,
@@ -47,5 +49,6 @@
   "builtInTools": [
     "skip_turn",
     "end_call"
-  ]
+  ],
+  "allowedHosts": []
 }

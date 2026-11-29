@@ -65,7 +65,7 @@ if (!isStandalone && !isTouchDevice && !isSmallScreen) {
 
 // --- screen routing -----------------------------------------------------
 // Stars from Mots / Riddles (their own pages) wait in a shared inbox; pick them up on home.
-const INBOX_NAMES: Record<string, string> = { mots: '🐸 Mots', riddles: '🤷 Riddles' };
+const INBOX_NAMES: Record<string, string> = { mots: '🐸 Mots', riddles: '🤷 Riddles', vers: '🐛 Vers' };
 function showToast(text: string): void {
   const t = h('div', 'sk-toast', text);
   document.body.append(t);

@@ -534,6 +534,7 @@ body.framed[data-view='ipad-l'] #app {
 .big-card:hover { box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 30%, transparent); }
 .big-card.mots { --accent: #2dd4bf; background: linear-gradient(160deg, #0b5560, #174a8f); }
 .big-card.riddles { --accent: #b18cff; background: linear-gradient(160deg, #3b1c7a, #1b3f8f); }
+.big-card.vers { --accent: #86efac; background: linear-gradient(160deg, #166534, #0b5560); grid-column: 1 / -1; min-height: 92px; }
 .big-icon { font-size: 38px; line-height: 1; margin-bottom: 4px; }
 .big-title { font-size: 19px; font-weight: 900; }
 .big-sub { font-size: 12.5px; font-weight: 700; color: rgba(255, 255, 255, 0.8); line-height: 1.25; }

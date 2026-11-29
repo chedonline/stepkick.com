@@ -24,6 +24,7 @@ export interface HomeModes {
 const BIG_GAMES = [
   { href: './french/', cls: 'mots', icon: '🐸', title: 'Mots', sub: 'French words: hear it, say it, spell it!' },
   { href: './riddles/', cls: 'riddles', icon: '🤷', title: 'Riddles', sub: 'Hear a joke, shout the answer!' },
+  { href: './vers/', cls: 'vers', icon: '🐛', title: 'Vers', sub: 'Talk with Vers — she only speaks French!' },
 ];
 
 // The non-quiz play modes, rendered as launcher bars below the subject tiles.

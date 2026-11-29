@@ -35,6 +35,8 @@ const body = {
   },
   // A child's voice: don't keep recordings; keep text transcripts for a short review window only.
   platform_settings: {
+    // Only these sites may start a chat (empty = anywhere, e.g. the ElevenLabs talk-to test page).
+    ...(cfg.allowedHosts?.length ? { auth: { enable_auth: false, allowlist: cfg.allowedHosts.map((hostname) => ({ hostname })) } } : {}),
     call_limits: { agent_concurrency_limit: cfg.limits.concurrent, daily_limit: cfg.limits.perDay },
     privacy: { record_voice: cfg.privacy.recordVoice, delete_audio: cfg.privacy.deleteAudio, retention_days: cfg.privacy.retentionDays } },
 };

@@ -196,7 +196,7 @@ export const GROUP_OF: Record<string, number> = {
   tapall: 7, sort: 7, order: 7,
   memory: 8, mensa: 8, surprise: 8,
   animals: 0, compare: 0, counting: 1,
-  mots: 9, riddles: 10,
+  mots: 9, riddles: 10, vers: 9,
 };
 
 /** Pretty source names per set (aligned to STICKER_SETS order) — for book labels. */
@@ -210,7 +210,7 @@ export const GROUP_SOURCES: string[][] = [
   ['Circuits', 'Maze'],
   ['Find'],
   ['Memory', 'Shapes', 'Surprise'],
-  ['Mots'],
+  ['Mots', 'Vers'],
   ['Riddles'],
 ];
 

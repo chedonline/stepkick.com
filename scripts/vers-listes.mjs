@@ -32,4 +32,7 @@ try {
 } catch { /* no results yet */ }
 
 fs.writeFileSync(path.join(root, "vers/listes.json"), JSON.stringify(listes, null, 2) + "\n");
+// The page (public/vers) only needs the words, to notice which ones she says out loud.
+fs.mkdirSync(path.join(root, "public/vers"), { recursive: true });
+fs.writeFileSync(path.join(root, "public/vers/words.json"), JSON.stringify(listes.map(({ n, title, words }) => ({ n, title, words }))) + "\n");
 console.log(listes.map((l) => `Liste ${l.n} "${l.title}": ${l.words.length} words` + (l.revisit ? `, revisit: ${Object.entries(l.revisit).map(([w, x]) => `${w} (wrote ${x})`).join(", ")}` : "")).join("\n"));

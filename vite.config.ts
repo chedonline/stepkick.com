@@ -20,10 +20,10 @@ export default defineConfig({
       workbox: {
         // Precache everything — the whole game works offline.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        // /riddles/ (Riddles) and /french/ (Mots) are standalone pages: always fetch them
+        // /riddles/ (Riddles), /french/ (Mots) and /vers/ (Vers) are standalone pages: always fetch them
         // fresh and never let the service worker answer them with the Stepkick app shell.
-        globIgnores: ['**/riddles/**', '**/french/**'],
-        navigateFallbackDenylist: [/^\/riddles(\/|$)/, /^\/french(\/|$)/],
+        globIgnores: ['**/riddles/**', '**/french/**', '**/vers/**'],
+        navigateFallbackDenylist: [/^\/riddles(\/|$)/, /^\/french(\/|$)/, /^\/vers(\/|$)/],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
       manifest: {
